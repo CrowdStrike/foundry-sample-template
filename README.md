@@ -13,6 +13,10 @@ This app is one of several App Templates included in Foundry that you can use to
 
 _A description of this app's use case and what it does._
 
+_If the app has a UI page or extension, show it here so people browsing GitHub can see what they get. Take dark mode screenshots at 2x, save them in `app_docs/` with hyphenated names, and link each one to its full-size file. Delete this section if the app has no UI._
+
+[![_Describe what the screenshot shows_](app_docs/app-name-main-page.png)](app_docs/app-name-main-page.png)
+
 ## Prerequisites
 
 * The Foundry CLI (instructions below).
