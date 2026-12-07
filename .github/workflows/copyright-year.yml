@@ -1,0 +1,33 @@
+name: Update copyright year
+on:
+  schedule:
+    - cron: 0 0 1 1 *
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    permissions:
+      contents: write # for peter-evans/create-pull-request to create branch
+      pull-requests: write # for peter-evans/create-pull-request to create a PR
+    name: Update copyright year
+    # Repos created from this template copy this file, so it only runs here: a new repo keeps the year it was created.
+    if: github.repository == 'CrowdStrike/foundry-sample-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+      - name: Set the start year to the current year
+        run: |
+          YEAR=$(date -u +%Y)
+          sed -i -E "s/^Copyright \(c\) [0-9]{4}-Present CrowdStrike, Inc\.$/Copyright (c) ${YEAR}-Present CrowdStrike, Inc./" LICENSE
+          echo "YEAR=${YEAR}" >> "$GITHUB_ENV"
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676  # v7.0.11
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: Use ${{ env.YEAR }} as the copyright year
+          title: Use ${{ env.YEAR }} as the copyright year
+          body: Sets the LICENSE copyright to ${{ env.YEAR }}-Present, so repos created from this template this year start with the year they're created.
+          branch: copyright-year-update
